@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>교회 제자 만들기 플래너 | Church Planner</title>
+<meta name="description" content="글로벌 TMI 교회 플래너를 웹으로 옮긴 교회 제자 만들기 연간 계획 앱">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛪</text></svg>">
+</head>
+<body>
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">⛪</span>
+      <div>
+        <h1>교회 제자 만들기 플래너</h1>
+        <p id="headerSubtitle">글로벌 TMI 교회 플래너</p>
+      </div>
+    </div>
+    <span class="privacy-badge" title="기록은 이 브라우저에 저장됩니다. 공유는 JSON 파일로 하세요">💾 이 기기에 저장 · JSON 공유</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="주요 메뉴">
+    <button class="tab active" data-tab="home">🏠 홈</button>
+    <button class="tab" data-tab="guide">📖 읽고 배우기</button>
+    <button class="tab" data-tab="plans">🗂️ 연간 계획</button>
+    <button class="tab" data-tab="events">📅 일정</button>
+    <button class="tab" data-tab="members">👥 담당자·부서</button>
+    <button class="tab" data-tab="reviews">🔍 평가·점검</button>
+    <button class="tab" data-tab="settings">⚙️ 설정·백업</button>
+  </nav>
+</header>
+
+<main class="container no-print">
+
+  <!-- 홈 -->
+  <section class="panel active" id="panel-home">
+    <div class="welcome card">
+      <h2 id="welcomeTitle">우리 교회 제자 만들기 계획 🌱</h2>
+      <p>교회의 모든 프로그램은 한 사람에게 개인적으로 다가가는 일을 돕기 위해 있습니다. 단계마다 신자들을 참여시키는 계획과 교회 행사를 함께 세우고, 분기마다 점검해 보세요.</p>
+      <div class="quick-actions">
+        <button class="btn primary" data-goto="plans" data-open-form="planFormWrap">＋ 계획 항목 추가</button>
+        <button class="btn" data-goto="events" data-open-form="eventFormWrap">＋ 일정 추가</button>
+        <button class="btn" data-goto="reviews" data-open-form="reviewFormWrap">＋ 점검 기록</button>
+        <button class="btn" id="homePrintBtn">🖨️ 계획서 인쇄</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="card">
+      <h3>제자 만들기의 흐름</h3>
+      <p class="muted">시작하기(영적 부흥·관심자 검토·훈련)에서 출발해 농사의 과정처럼 다섯 단계를 이어 갑니다. 단계를 누르면 그 단계의 계획을 볼 수 있어요.</p>
+      <div class="stage-flow" id="stageFlow"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>다가오는 일정</h3>
+        <div id="upcomingEvents"></div>
+      </div>
+      <div class="card">
+        <h3>목표 요약</h3>
+        <div id="goalSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 읽고 배우기 -->
+  <section class="panel" id="panel-guide">
+    <div class="card">
+      <h2>읽고 배우기</h2>
+      <p class="muted">『글로벌 TMI 교회 플래너』 개정판의 내용을 요약한 안내입니다. 자세한 내용은 원본 책자를 참고하세요.</p>
+
+      <h3>이 플래너를 쓰는 법</h3>
+      <ol class="steps">
+        <li><b>읽기</b> — 제자 만들기 문화와 전략을 먼저 이해합니다.</li>
+        <li><b>수립하기</b> — 새해가 시작되기 전에 여유 있게 연간 계획을 세웁니다.</li>
+        <li><b>소통하기</b> — 완성한 계획안을 교회직원회나 사무회에서 승인받습니다.</li>
+        <li><b>실행하기</b> — 개인 플래너로 신자들에게 동기를 주고 참여를 돕습니다.</li>
+        <li><b>평가하기</b> — 숫자와 영적 성장, 참여하는 교인의 수를 주기적으로 점검합니다.</li>
+      </ol>
+
+      <h3>제자 만들기 문화의 3원칙</h3>
+      <div class="guide-stage"><h4>1. 성공은 일꾼의 수로 봅니다</h4>
+        <p>침례자 수만이 아니라, 실제로 일하는 활동적인 제자가 몇 명인지를 봅니다. 접촉하는 데서 그치지 않고 모든 사람을 참여시키는 것이 목표입니다.</p></div>
+      <div class="guide-stage"><h4>2. 개인 활동이 교회의 주요 사역입니다</h4>
+        <p>그리스도의 방법은 개인적이었습니다. 교회 프로그램과 행사는 개인 전도를 지원하기 위한 것이며, 큰 행사가 개인 전도를 대신할 수는 없습니다(행 20:20).</p></div>
+      <div class="guide-stage"><h4>3. 계획은 활동적이고 지속적이어야 합니다</h4>
+        <p>교회는 일 년 내내 신자들을 동기 부여하고 준비시켜 개인 활동에 참여시키고, 동시에 관심자와 지역사회를 섬기는 행사 일정을 잡는 이중의 역할을 합니다.</p></div>
+
+      <h3>시작하기 — 세 가지 예비 단계</h3>
+      <ul>
+        <li><b>영적 부흥 강조</b> — 자라게 하시는 분은 하나님이십니다(고전 3:6). 기도와 말씀의 시간을 권장하세요.</li>
+        <li><b>관심자 목록 작성·검토</b> — 관심자의 상태와 다음 단계를 정하고, 담당자를 지정해 매월 검토합니다.</li>
+        <li><b>개인 전도 훈련 제공</b> — 기도하기, 친구 되어 주기, 초대하기, 성경 공부 제공하기, 새 신자 멘토링 등을 훈련합니다.</li>
+      </ul>
+
+      <h3>전략의 5단계</h3>
+      <div class="guide-stage"><h4>🌱 준비하기 — 친구를 사귐 (건강 전도·관계 전도)</h4>
+        <p>우정과 봉사로 마음 밭을 준비합니다. 건강엑스포, 요리 교실, 여름성경학교, 식품·의류 사역처럼 실제 필요를 채우는 활동이 여기에 속합니다(행 10:38, 마 14:14).</p></div>
+      <div class="guide-stage"><h4>🌾 심기 — 관심자 발굴 (문서·미디어·초대 사역)</h4>
+        <p>서적과 미디어물을 전하고, 성경 연구와 교회 행사에 초대해 진리의 씨를 뿌립니다. 많이 심을수록 거둘 것도 많아집니다(고후 9:6).</p></div>
+      <div class="guide-stage"><h4>💧 기르기 — 관심자 양육 (성경 연구 사역)</h4>
+        <p>체계적인 성경 연구로 영적인 관심을 기릅니다. 일대일·소그룹·온라인 등 다양한 형태로 제공하며, 친교와 멘토의 지원이 함께 가야 합니다(행 8:30-31, 벧전 2:2-3).</p></div>
+      <div class="guide-stage"><h4>🍇 추수하기 — 결심 얻기 (전도회 추수 사역)</h4>
+        <p>관심이 무르익으면 그리스도를 따르고 침례 받기로 하는 결심을 호소합니다. 일 년에 한 번 이상 전도회를 열고, 개인적인 방문·호소와 결합합니다(눅 10:2, 행 22:16).</p></div>
+      <div class="guide-stage"><h4>🌳 보존하기 — 일꾼 양성 (새 신자 제자훈련 사역)</h4>
+        <p>침례 후 양육과 훈련으로 결실을 보존합니다. 새 신자마다 멘토를 배정해 영적 습관을 기르고, 다른 사람을 인도하는 일꾼으로 세웁니다(눅 6:40, 막 1:17).</p></div>
+      <p class="muted">각 단계마다 책임자와 예산, 연간 실행 계획을 두는 것이 좋습니다.</p>
+
+      <h3>계획을 수립하는 방법</h3>
+      <ol class="steps">
+        <li><b>기도로 시작</b> — 온 교회가 참여하는 계획이 되도록 지혜를 구합니다.</li>
+        <li><b>미리 계획</b> — 1월에 서두르지 않도록 새해 전에 마칩니다.</li>
+        <li><b>필수 사역 확립</b> — 단계마다 책임자를 세우고, 사역마다 예산과 계획서를 받습니다.</li>
+        <li><b>한 팀으로</b> — 사역팀의 제안을 하나로 통합하거나, 직원회가 책임자들과 함께 세웁니다.</li>
+        <li><b>양식의 두 칸 채우기</b> — 단계마다 ① 신자들을 준비시키고 개인 활동에 참여시킬 계획과 ② 교회 프로그램·행사 목록을 모두 넣습니다.</li>
+        <li><b>단계별 평가</b> — 약한 단계를 보강합니다. 특히 심기·기르기·보존하기는 개인 활동이 많이 필요해 약해지기 쉽습니다.</li>
+        <li><b>의결과 보급</b> — 직원회·사무회에서 승인하고, 달력 형태로 만들어 교인 가정에 나눕니다.</li>
+      </ol>
+      <div class="note"><b>단계 구분 팁</b> — 친교 모임이나 요리 교실 같은 비영적 초대는 ‘심기’가 아니라 ‘준비하기’입니다. 교리와 예언의 기별을 전반적으로 다루는 성경 연구가 ‘기르기’의 핵심이고, 침례 호소가 있는 잦은 모임은 ‘추수하기’로 볼 수 있습니다.</div>
+
+      <h3>자주 묻는 질문 요약</h3>
+      <p><b>작은 교회에도 되나요?</b> 네. 부서와 자원이 적어도 같은 전략으로 계획서를 세울 수 있고, 한 명의 신자에게도 적용됩니다.</p>
+      <p><b>예산이 많이 필요한가요?</b> 개인 활동이 중심이라 예산이 적어도 거의 비용 없이 실행할 수 있습니다. 돈은 행사를 돕는 역할입니다.</p>
+      <p><b>계획이 성령의 사역을 막지 않나요?</b> 마음의 변화는 성령의 일이지만, 신자들을 봉사에 배치하려면 잘 조직된 계획도 필요합니다. 기도와 계획을 함께 갑니다.</p>
+      <p><b>침례자 수가 바로 늘까요?</b> 문화가 형성되는 데 시간이 걸립니다. 참여하는 제자의 수가 늘어나는 것 자체가 성공의 척도입니다.</p>
+      <p><b>부서들은 어떻게 연결되나요?</b> 각 부서가 준비·심기·기르기 등 한두 단계에 기여하는 방식으로, 전체 계획 안에 자리 잡습니다.</p>
+    </div>
+  </section>
+
+  <!-- 연간 계획 -->
+  <section class="panel" id="panel-plans">
+    <div class="section-head">
+      <div><h2>연간 계획</h2>
+      <p class="muted">계획서 양식처럼 단계마다 항목을 적습니다. 구분을 ‘신자 배치·참여’와 ‘프로그램·행사’로 나눠 두 칸을 모두 채워 보세요.</p></div>
+      <button class="btn primary" data-open-form="planFormWrap">＋ 계획 항목 추가</button>
+    </div>
+    <div class="card hidden" id="planFormWrap">
+      <h3 id="planFormTitle">계획 항목 추가</h3>
+      <form class="form" id="planForm">
+        <input type="hidden" id="planId">
+        <div class="form-grid">
+          <label>단계 *
+            <select id="planStage" required></select></label>
+          <label>구분 *
+            <select id="planCategory" required>
+              <option>신자 배치·참여</option>
+              <option>프로그램·행사</option>
+            </select></label>
+          <label>상태
+            <select id="planStatus">
+              <option>계획 중</option><option>진행 중</option><option>완료</option><option>보류</option>
+            </select></label>
+        </div>
+        <label>제목 * <input id="planTitle" required maxlength="120" placeholder="예: 지역사회 건강엑스포"></label>
+        <div class="form-grid">
+          <label>목표 <input id="planGoal" maxlength="200" placeholder="예: 관심자 30명 발굴, 신자 20명 참여"></label>
+          <label>담당자·부서 <input id="planOwner" list="memberNames" maxlength="80" placeholder="예: 보건전도부"></label>
+          <label>일정 <input id="planSchedule" maxlength="80" placeholder="예: 3월, 매월 첫째 안식일"></label>
+          <label>예산(원) <input id="planBudget" type="number" min="0" step="1000" placeholder="예: 500000"></label>
+        </div>
+        <label>메모 <textarea id="planMemo" rows="3" placeholder="준비물, 협력 부서, 참고 사항 등"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">저장</button>
+          <button type="button" class="btn" data-close-form="planFormWrap">취소</button>
+        </div>
+      </form>
+    </div>
+    <div class="card filters">
+      <input id="planSearch" type="search" placeholder="제목·목표·담당 검색">
+      <select id="planStageFilter"><option value="">모든 단계</option></select>
+      <select id="planCategoryFilter"><option value="">모든 구분</option><option>신자 배치·참여</option><option>프로그램·행사</option></select>
+      <select id="planStatusFilter"><option value="">모든 상태</option><option>계획 중</option><option>진행 중</option><option>완료</option><option>보류</option></select>
+    </div>
+    <div class="card-list" id="planList"></div>
+  </section>
+
+  <!-- 일정 -->
+  <section class="panel" id="panel-events">
+    <div class="section-head">
+      <div><h2>일정</h2>
+      <p class="muted">연간 달력에 들어갈 행사와 모임을 날짜순으로 관리합니다.</p></div>
+      <button class="btn primary" data-open-form="eventFormWrap">＋ 일정 추가</button>
+    </div>
+    <div class="card hidden" id="eventFormWrap">
+      <h3 id="eventFormTitle">일정 추가</h3>
+      <form class="form" id="eventForm">
+        <input type="hidden" id="eventId">
+        <div class="form-grid">
+          <label>날짜 * <input id="eventDate" type="date" required></label>
+          <label>단계 <select id="eventStage"></select></label>
+          <label>담당 <input id="eventOwner" list="memberNames" maxlength="80"></label>
+          <label>장소 <input id="eventPlace" maxlength="80"></label>
+        </div>
+        <label>제목 * <input id="eventTitle" required maxlength="120" placeholder="예: 전도회 시작"></label>
+        <label>메모 <textarea id="eventMemo" rows="2"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">저장</button>
+          <button type="button" class="btn" data-close-form="eventFormWrap">취소</button>
+        </div>
+      </form>
+    </div>
+    <div class="card filters">
+      <input id="eventSearch" type="search" placeholder="제목·장소·담당 검색">
+      <select id="eventMonthFilter"><option value="">모든 달</option></select>
+      <select id="eventStageFilter"><option value="">모든 단계</option></select>
+    </div>
+    <div class="card-list" id="eventList"></div>
+  </section>
+
+  <!-- 담당자·부서 -->
+  <section class="panel" id="panel-members">
+    <div class="section-head">
+      <div><h2>담당자·부서</h2>
+      <p class="muted">단계별 책임자와 부서를 적어 두면 계획·일정 입력 때 자동완성으로 쓸 수 있어요.</p></div>
+      <button class="btn primary" data-open-form="memberFormWrap">＋ 담당자 추가</button>
+    </div>
+    <div class="card hidden" id="memberFormWrap">
+      <h3 id="memberFormTitle">담당자 추가</h3>
+      <form class="form" id="memberForm">
+        <input type="hidden" id="memberId">
+        <div class="form-grid">
+          <label>이름 * <input id="memberName" required maxlength="60"></label>
+          <label>부서 <input id="memberDept" maxlength="60" placeholder="예: 개인전도부"></label>
+          <label>역할 <input id="memberRole" maxlength="80" placeholder="예: 관심자관리부장"></label>
+          <label>담당 단계 <select id="memberStage"></select></label>
+          <label>연락처 <input id="memberContact" maxlength="60" placeholder="전화·이메일"></label>
+        </div>
+        <label>메모 <textarea id="memberMemo" rows="2"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">저장</button>
+          <button type="button" class="btn" data-close-form="memberFormWrap">취소</button>
+        </div>
+      </form>
+    </div>
+    <div class="card filters">
+      <input id="memberSearch" type="search" placeholder="이름·부서·역할 검색">
+      <select id="memberStageFilter"><option value="">모든 단계</option></select>
+    </div>
+    <div class="card-list" id="memberList"></div>
+    <datalist id="memberNames"></datalist>
+  </section>
+
+  <!-- 평가·점검 -->
+  <section class="panel" id="panel-reviews">
+    <div class="section-head">
+      <div><h2>평가·점검</h2>
+      <p class="muted">분기마다 참여 교인 수와 관심자, 침례자 수를 기록하고 약한 단계를 점검합니다. 숫자만이 아니라 활동하는 제자의 수가 중요합니다.</p></div>
+      <button class="btn primary" data-open-form="reviewFormWrap">＋ 점검 기록 추가</button>
+    </div>
+    <div class="card hidden" id="reviewFormWrap">
+      <h3 id="reviewFormTitle">점검 기록 추가</h3>
+      <form class="form" id="reviewForm">
+        <input type="hidden" id="reviewId">
+        <div class="form-grid">
+          <label>날짜 * <input id="reviewDate" type="date" required></label>
+          <label>구분
+            <select id="reviewType"><option>분기 점검</option><option>반기 점검</option><option>연간 평가</option><option>기타</option></select></label>
+          <label>참여 교인 수 <input id="reviewParticipants" type="number" min="0"></label>
+          <label>관심자 수 <input id="reviewInterests" type="number" min="0"></label>
+          <label>성경 연구 수 <input id="reviewStudies" type="number" min="0"></label>
+          <label>침례자 수 <input id="reviewBaptisms" type="number" min="0"></label>
+          <label>새 일꾼 수 <input id="reviewWorkers" type="number" min="0"></label>
+        </div>
+        <label>잘된 점 <textarea id="reviewGood" rows="2"></textarea></label>
+        <label>약한 단계·보강 계획 <textarea id="reviewWeak" rows="2" placeholder="예: 심기 단계가 약함 — 다음 분기 문서 배포 캠페인 추가"></textarea></label>
+        <label>성찰 메모 <textarea id="reviewMemo" rows="2"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">저장</button>
+          <button type="button" class="btn" data-close-form="reviewFormWrap">취소</button>
+        </div>
+      </form>
+    </div>
+    <div class="card-list" id="reviewList"></div>
+  </section>
+
+  <!-- 설정·백업 -->
+  <section class="panel" id="panel-settings">
+    <div class="card">
+      <h2>설정</h2>
+      <form class="form" id="settingsForm">
+        <div class="form-grid">
+          <label>교회명 <input id="setChurch" maxlength="60" placeholder="예: 동성교회"></label>
+          <label>연도 <input id="setYear" type="number" min="2020" max="2100"></label>
+          <label>목회자 <input id="setPastor" maxlength="60"></label>
+          <label>교회직원회 승인 날짜 <input id="setApproval" type="date"></label>
+        </div>
+        <label>연간 목표 요약 <textarea id="setGoal" rows="3" placeholder="예: 모든 교인이 한 명의 관심자를 품고 기도하기, 활동 일꾼 30명 세우기"></textarea></label>
+        <div class="form-actions"><button type="submit" class="btn primary">설정 저장</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>직원들과 공유하기</h3>
+      <p class="muted">이 앱의 기록은 이 브라우저에만 저장됩니다. 직원들과 나눌 때는 JSON 파일을 내보내 전달하고, 받은 분이 가져오면 같은 내용을 볼 수 있어요. 회의 자료로는 계획서 인쇄가 편합니다.</p>
+      <div class="quick-actions">
+        <button class="btn primary" id="exportBtn">⬇️ JSON 내보내기</button>
+        <label class="btn file-btn">⬆️ JSON 가져오기
+          <input type="file" id="importFile" accept="application/json,.json" class="hidden"></label>
+        <button class="btn" id="printBtn">🖨️ 계획서 인쇄</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>데이터 관리</h3>
+      <div class="quick-actions">
+        <button class="btn" id="sampleBtn">예시 데이터 넣기</button>
+        <button class="btn danger" id="clearBtn">전체 삭제</button>
+      </div>
+      <p class="muted">예시 데이터는 기존 기록에 추가됩니다. 전체 삭제는 되돌릴 수 없으니 먼저 JSON 백업을 받아 두세요.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 인쇄용 계획서 -->
+<section id="printSheet" aria-hidden="true"></section>
+
+<footer class="app-footer no-print">
+  <p>『글로벌 TMI 교회 플래너』를 바탕으로 만든 교회용 웹 플래너입니다. 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+</footer>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
